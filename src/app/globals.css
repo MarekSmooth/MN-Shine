@@ -1663,3 +1663,27 @@ div:hover > .service-flip-card .service-flip-inner {
     grid-area: social;
   }
 }
+
+/* Ceník – proužek Dárkové poukazy: desktop text | miniatura | kontakt,
+   mobil: text nahoře, pod ním miniatura vlevo a kontakt vpravo */
+.gift-strip {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "text img contact";
+  align-items: center;
+  column-gap: 1.25rem;
+}
+.gift-strip__img { grid-area: img; }
+.gift-strip__text { grid-area: text; }
+.gift-strip__contact { grid-area: contact; }
+
+@media (max-width: 768px) {
+  .gift-strip {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "text text"
+      "img contact";
+    row-gap: 1rem;
+  }
+  .gift-strip__img { width: 130px !important; }
+}
